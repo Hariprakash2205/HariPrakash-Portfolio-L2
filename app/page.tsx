@@ -120,7 +120,6 @@ export default function Home() {
   const [contactLetterOpen, setContactLetterOpen] = useState(false);
   const [aboutScratchedTiles, setAboutScratchedTiles] = useState<number[]>([]);
   const [aboutIsScratching, setAboutIsScratching] = useState(false);
-  const [aboutPixelSrcIndex, setAboutPixelSrcIndex] = useState(0);
   const aboutPixelBoxRef = useRef<HTMLDivElement>(null);
   const aboutPixelSources = ["/pixel.jpeg"];
   const aboutScratchProgress = aboutScratchedTiles.length / 256;
@@ -3271,12 +3270,9 @@ export default function Home() {
                 aria-label="Scratch the pixel portrait to reveal the About Me section"
               >
                 <img
-                  src={aboutPixelSources[aboutPixelSrcIndex]}
+                  src="/pixel.jpeg"
                   alt="Pixel portrait"
                   draggable={false}
-                  onError={() => {
-                    setAboutPixelSrcIndex((current) => Math.min(current + 1, aboutPixelSources.length - 1));
-                  }}
                   className="absolute inset-0 h-full w-full object-contain p-2"
                   style={{ imageRendering: "pixelated" }}
                 />
