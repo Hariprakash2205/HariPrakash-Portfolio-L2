@@ -122,7 +122,7 @@ export default function Home() {
   const [aboutIsScratching, setAboutIsScratching] = useState(false);
   const [aboutPixelSrcIndex, setAboutPixelSrcIndex] = useState(0);
   const aboutPixelBoxRef = useRef<HTMLDivElement>(null);
-  const aboutPixelSources = ["/pixel.jpeg", "/achievements/pixel.jpeg", "/images/pixel.jpeg", "/assets/pixel.jpeg"];
+  const aboutPixelSources = ["/pixel.jpeg"];
   const aboutScratchProgress = aboutScratchedTiles.length / 256;
 
   const scratchAboutPixel = (event: PointerEvent<HTMLDivElement>) => {
