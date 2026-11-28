@@ -1,4 +1,7 @@
+
+import "./globals.css";
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -8,7 +11,7 @@ export const metadata: Metadata = {
   title: "Hari Prakash K | Portfolio",
 
   description:
-    "Data Analytics | AI & Machine Learning | Software Development",
+    "Hari Prakash K — Data Analytics, AI & Machine Learning, and Software Development. Explore my projects, experience, achievements, and technical skills.",
 
   openGraph: {
     title: "Hari Prakash K | Portfolio",
@@ -21,7 +24,7 @@ export const metadata: Metadata = {
         url: "/portfolio-og.png",
         width: 1200,
         height: 630,
-        alt: "Hari Prakash K - Portfolio",
+        alt: "Hari Prakash K - Data Analytics, AI and Software Development Portfolio",
       },
     ],
     type: "website",
@@ -35,3 +38,15 @@ export const metadata: Metadata = {
     images: ["/portfolio-og.png"],
   },
 };
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
