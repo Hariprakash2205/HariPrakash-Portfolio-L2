@@ -1941,7 +1941,7 @@ export default function Home() {
     if (selectedAchievement === 3) {
       const presentationPhotos = [
         { src: "/achievements/3rd-Place-1.jpg", alt: "Third-place award and certificate from Karpagam Academy", caption: "Third Place · Paper Presentation" },
-        { src: "/achievements/3rd-Place-2.jpg", alt: "Hari and teammate Nakshathra at the paper presentation event", caption: "Research Team · Hari Prakash K and Nakshathra" },
+        { src: "/achievements/3rd-place-2.jpg", alt: "Hari and teammate Nakshathra at the paper presentation event", caption: "Research Team · Hari Prakash K and Nakshathra" },
         { src: "/achievements/3rd-Place-3.jpg", alt: "Cloud-Based Real-Time Adversarial Image Shield presentation", caption: "Cloud-Based Real-Time Adversarial Image Shield" },
       ];
       return createPortal(
