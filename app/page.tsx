@@ -109,6 +109,7 @@ const skills = [
 
 export default function Home() {
   const [openProject, setOpenProject] = useState<number | null>(null);
+  const [selectedCertificate, setSelectedCertificate] = useState<{ src: string; title: string } | null>(null);
   const [selectedAchievement, setSelectedAchievement] = useState<number | null>(null);
   const [topScorerCurtainOpen, setTopScorerCurtainOpen] = useState(false);
   const [topScorerImage, setTopScorerImage] = useState<number | null>(null);
@@ -338,6 +339,7 @@ export default function Home() {
       {[
         { label: "Home", href: "#top" },
         { label: "Work", href: "#work" },
+        { label: "Experience", href: "#experience" },
         { label: "Leadership", href: "#leadership" },
         { label: "Learning", href: "#learning" },
         { label: "About", href: "#about" },
@@ -674,6 +676,252 @@ export default function Home() {
 
   </div>
 </section>
+
+
+{/* Professional Experience — animated timeline */}
+<section
+  id="experience"
+  className="relative mx-auto max-w-7xl overflow-hidden px-6 py-24 md:px-10"
+>
+  <div className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-orange-400/[0.05] blur-3xl" />
+  <div className="pointer-events-none absolute right-0 bottom-10 h-72 w-72 rounded-full bg-blue-400/[0.04] blur-3xl" />
+
+  <motion.div
+    initial={{ opacity: 0, y: 24 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.3 }}
+    transition={{ duration: 0.65 }}
+    className="relative mb-14 max-w-3xl"
+  >
+    <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-blue-300">
+      Experience
+    </p>
+    <h2 className="text-3xl font-semibold tracking-tight text-white md:text-5xl">
+      Work that shaped
+      <span className="text-blue-300"> how I build.</span>
+    </h2>
+    <p className="mt-5 max-w-2xl text-base leading-7 text-white/50">
+      A timeline of the roles, practical experience, and technical work that
+      continue to shape my approach to data, software, and problem-solving.
+    </p>
+  </motion.div>
+
+  <div className="relative">
+    <motion.div
+      initial={{ scaleY: 0 }}
+      whileInView={{ scaleY: 1 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 1.1, ease: "easeInOut" }}
+      style={{ transformOrigin: "top" }}
+      className="absolute bottom-6 left-[15px] top-6 w-px bg-gradient-to-b from-orange-300/70 via-orange-300/20 to-transparent md:left-[23px]"
+    />
+
+    <div className="space-y-5">
+      {[
+        {
+          number: "01",
+          role: "Trainee – Data Analyst",
+          company: "Aosta India Private Limited",
+          location: "Coimbatore, India",
+          period: "Jun 2026 – Nov 2026",
+          certificate: "/certificates/aosta-trainee-data-analyst.jpg",
+          certificateTitle: "Aosta India — Trainee Data Analyst",
+          linkedinPost: "https://www.linkedin.com/in/hari-prakash-k-55b3b0282/overlay/Position/3075999955/treasury/?profileId=ACoAAETCAhcBs92CFQzs9H5Mg5VgAy-D_b-G2BY", // Add the LinkedIn post URL for this role
+          description:
+            "Contributed to data-driven development and analytical workflows by working with Python programming, OCR and NLP techniques, and AI integration. Gained practical exposure to chatbot development and frontend and backend technologies, supporting the development of intelligent applications and digital solutions. Strengthened technical problem-solving skills while gaining hands-on experience in data processing, application development, and AI-powered systems.",
+          tags: ["Python Programming", "OCR & NLP", "AI Integration", "Chatbot Development", "Frontend & Backend Development"],
+        },
+        {
+          number: "02",
+          role: "Intern - Data Analyst",
+          company: "Aosta India Private Limited",
+          location: "Coimbatore, India",
+          period: "12 May 2025 – 06 Jun 2025",
+          certificate: "/certificates/aosta-data-analyst.jpg",
+          certificateTitle: "Aosta India — Data Analyst",
+          linkedinPost: "https://www.linkedin.com/posts/hari-prakash-k-55b3b0282_internshipexperience-dataanalyst-medicalchatbot-activity-7338545712747450369-FTiZ?utm_source=share&utm_medium=member_ios&rcm=ACoAAETCAhcBs92CFQzs9H5Mg5VgAy-D_b-G2BY", // Add the LinkedIn post URL for this role
+          description:
+            "Analyzed hospital and pharmacy datasets to generate meaningful operational insights and develop interactive Power BI dashboards. Implemented Power BI Q&A capabilities for natural-language data exploration and contributed to an AI-powered healthcare chatbot using Python, BERT, and OCR. Applied data analysis and visualization techniques to transform healthcare data into structured, accessible, and actionable information.",
+          tags: ["Power BI", "Data Analysis", "Healthcare AI", "Data Visualization"],
+        },
+        {
+          number: "03",
+          role: "Digital Campaign Analyst",
+          company: "PEN India Private Limited",
+          location: "Chennai, India",
+          period: "22 Mar 2024 – 22 Apr 2024",
+          certificate: "/certificates/pen-india-campaign-analyst.jpg",
+          certificateTitle: "PEN India — Digital Campaign Analyst",
+          linkedinPost: "https://www.linkedin.com/posts/hari-prakash-k-55b3b0282_internshipexperience-campaignanalytics-learningbydoing-activity-7317909004716777476-Q7rR?utm_source=share&utm_medium=member_ios&rcm=ACoAAETCAhcBs92CFQzs9H5Mg5VgAy-D_b-G2BY", // Add the LinkedIn post URL for this role
+          description:
+            "Supported data-driven digital campaign strategies by analyzing campaign performance, tracking engagement metrics, and identifying optimization opportunities. Utilized Excel VBA and Python scripting to automate repetitive analytical tasks and streamline campaign reporting. Applied performance optimization techniques to improve campaign effectiveness, contributing to a reported 35% increase in user engagement while exploring AI-driven approaches to campaign analysis.",
+          tags: ["Campaign Analytics", "Excel VBA", "Performance Optimization", "Agentic AI", "Python Scripting"],
+        },
+        {
+          number: "04",
+          role: "Intern - Power BI",
+          company: "Amypo Private Limited",
+          location: "Coimbatore, India",
+          period: "Dates not specified",
+          certificate: "/certificates/amypo-power-bi-intern.jpg",
+          certificateTitle: "Amypo — Power BI Intern",
+          linkedinPost: "https://www.linkedin.com/posts/hari-prakash-k-55b3b0282_digitaltransformation-businessintelligence-activity-7310671372001701891-yzx9?utm_source=share&utm_medium=member_ios&rcm=ACoAAETCAhcBs92CFQzs9H5Mg5VgAy-D_b-G2BY", // Add the LinkedIn post URL for this role
+          description:
+            "Worked with Power BI to transform raw datasets into meaningful visual insights through data analysis and dashboard development. Designed structured visual reports to present key information clearly and support data-driven decision-making. Gained practical experience in business intelligence, data visualization, and creating interactive dashboards that make complex information easier to understand.",
+          tags: ["Power BI", "Data Analysis", "Dashboard Development"],
+        },
+      ].map((item, index) => (
+        <motion.article
+          key={item.number}
+          initial={{ opacity: 0, x: index % 2 === 0 ? 30 : -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="group relative pl-11 md:pl-16"
+        >
+          <span className="absolute left-[9px] top-8 z-10 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-orange-300/70 bg-[#141518] shadow-[0_0_18px_rgba(255,95,0,0.18)] md:left-[17px]">
+            <span className="h-1.5 w-1.5 rounded-full bg-orange-300" />
+          </span>
+
+          <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-br from-[#1C1D20]/90 to-[#141518]/90 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-orange-300/25 hover:shadow-[0_18px_60px_rgba(0,0,0,0.2)] md:p-8">
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-orange-400/[0.035] via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+            <div className="relative">
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <span className="text-[10px] font-semibold tracking-[0.22em] text-orange-300/70">
+                  EXPERIENCE / {item.number}
+                </span>
+                <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-xs text-white/50">
+                  {item.period}
+                </span>
+              </div>
+
+              <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+                <div>
+                  <h3 className="text-xl font-semibold tracking-tight text-white md:text-2xl">
+                    {item.role}
+                  </h3>
+                  <p className="mt-2 text-sm font-medium text-orange-200/90">
+                    {item.company}
+                    {item.location ? <span className="text-white/35"> · {item.location}</span> : null}
+                  </p>
+                </div>
+                <span className="hidden text-4xl font-light tracking-tight text-white/[0.06] md:block">
+                  {item.number}
+                </span>
+              </div>
+
+              <p className="mt-5 max-w-4xl text-sm leading-7 text-white/55 md:text-[15px]">
+                {item.description}
+              </p>
+
+              <div className="mt-6 flex flex-wrap gap-2">
+                {item.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-xs text-white/55 transition-colors duration-300 group-hover:border-orange-300/15 group-hover:text-white/70"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.07] pt-5">
+                <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/35">
+                  Verified credential
+                </span>
+                <div className="flex flex-wrap items-center gap-3">
+                  {item.linkedinPost && (
+                    <motion.a
+                      href={item.linkedinPost}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      whileHover={{ y: -2 }}
+                      whileTap={{ scale: 0.97 }}
+                      className="group/linkedin inline-flex items-center gap-2 rounded-full border border-sky-300/25 bg-sky-300/[0.06] px-4 py-2.5 text-xs font-medium text-sky-100/90 transition-colors hover:border-sky-200/60 hover:bg-sky-300/[0.12]"
+                    >
+                      <FaLinkedin className="h-4 w-4 transition-transform duration-300 group-hover/linkedin:scale-110" />
+                      <span>View LinkedIn post</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/linkedin:-translate-y-0.5 group-hover/linkedin:translate-x-0.5" />
+                    </motion.a>
+                  )}
+                  <motion.button
+                    type="button"
+                    onClick={() => setSelectedCertificate({ src: item.certificate, title: item.certificateTitle })}
+                    whileHover={{ x: 4 }}
+                    whileTap={{ scale: 0.97 }}
+                    className="group/cert relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-orange-300/25 bg-orange-300/[0.07] px-4 py-2.5 text-xs font-medium text-orange-100 transition-colors hover:border-orange-200/60 hover:bg-orange-300/[0.13]"
+                  >
+                    <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-orange-200/[0.12] to-transparent transition-transform duration-700 group-hover/cert:translate-x-full" />
+                    <Award className="relative h-4 w-4 transition-transform duration-500 group-hover/cert:rotate-12 group-hover/cert:scale-110" />
+                    <span className="relative">View Certificate</span>
+                    <ArrowUpRight className="relative h-3.5 w-3.5 transition-transform group-hover/cert:-translate-y-0.5 group-hover/cert:translate-x-0.5" />
+                  </motion.button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.article>
+      ))}
+    </div>
+  </div>
+</section>
+
+{/* Certificate reveal lightbox */}
+<AnimatePresence>
+  {selectedCertificate && (
+    <motion.div
+      className="fixed inset-0 z-[120] flex items-center justify-center bg-[#07080b]/90 p-4 backdrop-blur-xl md:p-8"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onClick={() => setSelectedCertificate(null)}
+    >
+      <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-label={selectedCertificate.title}
+        className="relative w-full max-w-5xl overflow-hidden rounded-3xl border border-orange-200/20 bg-[#121316] p-4 shadow-[0_0_90px_rgba(255,140,60,0.12)] md:p-6"
+        initial={{ opacity: 0, scale: 0.86, y: 28, rotateX: 7 }}
+        animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
+        exit={{ opacity: 0, scale: 0.94, y: 16 }}
+        transition={{ type: "spring", stiffness: 170, damping: 22 }}
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div className="mb-4 flex items-center justify-between gap-4">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-orange-300/70">Credential unlocked</p>
+            <h3 className="mt-1 text-sm font-medium text-white/90 md:text-base">{selectedCertificate.title}</h3>
+          </div>
+          <button
+            type="button"
+            onClick={() => setSelectedCertificate(null)}
+            aria-label="Close certificate"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/70 transition hover:border-orange-200/40 hover:text-white"
+          >
+            <span className="text-xl leading-none">×</span>
+          </button>
+        </div>
+        <div className="relative mx-auto flex min-h-[260px] max-h-[75vh] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-black/30 p-2 md:p-4">
+          <motion.div
+            className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-transparent via-orange-200/[0.06] to-transparent"
+            initial={{ y: "-100%" }}
+            animate={{ y: "100%" }}
+            transition={{ duration: 2.2, ease: "easeInOut", repeat: Infinity, repeatDelay: 1.2 }}
+          />
+          <Image
+            src={selectedCertificate.src}
+            alt={selectedCertificate.title}
+            width={1600}
+            height={1100}
+            className="relative z-0 max-h-[70vh] w-auto max-w-full object-contain"
+            priority
+          />
+        </div>
+        <p className="mt-3 text-center text-[10px] tracking-wide text-white/35">Click outside the certificate or press close to return to experience</p>
+      </motion.div>
+    </motion.div>
+  )}
+</AnimatePresence>
 
 
 {/* What I Explore — animated exploration timeline */}
